@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RA3 y RA4 - Métodos de Arrays</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-bottom: 50px;
+        }
+
+        .method-section {
+            margin: 20px 0;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .method-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        pre {
+            background-color: #f1f1f1;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .alert-secondary {
+            background-color: #e2e3e5;
+            border-color: #d6d8db;
+            color: #383d41;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Ejemplos de Métodos de Arrays (RA3 y RA4)</h1>
+        <div id="examples"></div>
+    </div>
+
+    <script>
+        // Array completo con los 39 métodos del Anexo I
+        const examples = [
+            {
+                method: "1. at()",
+                description: "Accede al elemento en una posición dada, permite índices negativos.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.at(-1); // 50`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.at(-1); }
+            },
+            {
+                method: "2. concat()",
+                description: "Combina arrays y devuelve un nuevo array.",
+                example: `let array = [10, 20, 30, 40, 50];\nlet extra = [60, 70];\nreturn array.concat(extra);`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; let extra = [60, 70]; return array.concat(extra); }
+            },
+            {
+                method: "3. copyWithin()",
+                description: "Copia una parte del array dentro de sí mismo.",
+                example: `let array = [10, 20, 30, 40, 50];\narray.copyWithin(0, 3);\nreturn array; // [40, 50, 30, 40, 50]`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; array.copyWithin(0, 3); return array; }
+            },
+            {
+                method: "4. entries()",
+                description: "Crea un iterador de pares [índice, valor].",
+                example: `let array = [10, 20, 30];\nreturn [...array.entries()];`,
+                execute: () => { let array = [10, 20, 30]; return [...array.entries()]; }
+            },
+            {
+                method: "5. every()",
+                description: "Verifica si todos los elementos cumplen una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.every(n => n > 20); // false`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.every(n => n > 20); }
+            },
+            {
+                method: "6. fill()",
+                description: "Rellena el array con un valor desde un índice inicial a uno final.",
+                example: `let array = [10, 20, 30, 40, 50];\narray.fill(0, 1, 3);\nreturn array; // [10, 0, 0, 40, 50]`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; array.fill(0, 1, 3); return array; }
+            },
+            {
+                method: "7. filter()",
+                description: "Crea un nuevo array con elementos que cumplan una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.filter(n => n > 30); // [40, 50]`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.filter(n => n > 30); }
+            },
+            {
+                method: "8. find()",
+                description: "Devuelve el primer elemento que cumpla con una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.find(n => n > 30); // 40`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.find(n => n > 30); }
+            },
+            {
+                method: "9. findIndex()",
+                description: "Devuelve el índice del primer elemento que cumpla una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.findIndex(n => n > 30); // 3 (posición del 40)`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.findIndex(n => n > 30); }
+            },
+            {
+                method: "10. findLast()",
+                description: "Devuelve el último elemento que cumpla una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.findLast(n => n > 30); // 50`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.findLast(n => n > 30); }
+            },
+            {
+                method: "11. findLastIndex()",
+                description: "Índice del último elemento que cumpla una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.findLastIndex(n => n > 30); // 4`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.findLastIndex(n => n > 30); }
+            },
+            {
+                method: "12. flat()",
+                description: "Aplana un array multidimensional.",
+                example: `let nested = [1, [2, [3, 4]]];\nreturn nested.flat(2); // [1, 2, 3, 4]`,
+                execute: () => { let nested = [1, [2, [3, 4]]]; return nested.flat(2); }
+            },
+            {
+                method: "13. flatMap()",
+                description: "Aplica una función y aplana el resultado.",
+                example: `let duplicados = [1, 2, 3];\nreturn duplicados.flatMap(n => [n, n * 2]); // [1, 2, 2, 4, 3, 6]`,
+                execute: () => { let duplicados = [1, 2, 3]; return duplicados.flatMap(n => [n, n * 2]); }
+            },
+            {
+                method: "14. forEach()",
+                description: "Ejecuta una función por cada elemento (Ver consola).",
+                example: `let array = [10, 20, 30];\nlet log = [];\narray.forEach(n => log.push(n));\nreturn log;`,
+                execute: () => { let array = [10, 20, 30]; let log = []; array.forEach(n => log.push(n)); return "Valores recorridos: " + log.join(", "); }
+            },
+            {
+                method: "15. includes()",
+                description: "Comprueba si el array contiene un valor.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.includes(40); // true`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.includes(40); }
+            },
+            {
+                method: "16. indexOf()",
+                description: "Encuentra el índice de un elemento.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.indexOf(40); // 3`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.indexOf(40); }
+            },
+            {
+                method: "17. join()",
+                description: "Combina los elementos del array en un string.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.join('-'); // "10-20-30-40-50"`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.join('-'); }
+            },
+            {
+                method: "18. keys()",
+                description: "Iterador de índices.",
+                example: `let array = [10, 20, 30];\nreturn [...array.keys()]; // [0, 1, 2]`,
+                execute: () => { let array = [10, 20, 30]; return [...array.keys()]; }
+            },
+            {
+                method: "19. lastIndexOf()",
+                description: "Encuentra el último índice de un elemento.",
+                example: `let array = [40, 10, 40, 50];\nreturn array.lastIndexOf(40); // 2`,
+                execute: () => { let array = [40, 10, 40, 50]; return array.lastIndexOf(40); }
+            },
+            {
+                method: "20. map()",
+                description: "Crea un nuevo array transformando los elementos.",
+                example: `let array = [10, 20, 30];\nreturn array.map(n => n * 2); // [20, 40, 60]`,
+                execute: () => { let array = [10, 20, 30]; return array.map(n => n * 2); }
+            },
+            {
+                method: "21. pop()",
+                description: "Elimina y devuelve el último elemento.",
+                example: `let array = [10, 20, 30];\nlet eliminado = array.pop();\nreturn { eliminado, array };`,
+                execute: () => { let array = [10, 20, 30]; let eliminado = array.pop(); return { eliminado: eliminado, arrayRestante: array }; }
+            },
+            {
+                method: "22. push()",
+                description: "Agrega elementos al final y devuelve nueva longitud.",
+                example: `let array = [10, 20];\narray.push(60);\nreturn array; // [10, 20, 60]`,
+                execute: () => { let array = [10, 20]; array.push(60); return array; }
+            },
+            {
+                method: "23. reduce()",
+                description: "Reduce el array a un valor acumulado.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.reduce((acc, n) => acc + n, 0); // 150`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.reduce((acc, n) => acc + n, 0); }
+            },
+            {
+                method: "24. reduceRight()",
+                description: "Igual que reduce, pero procesa desde el final.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.reduceRight((acc, n) => acc - n, 0); // -150`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.reduceRight((acc, n) => acc - n, 0); }
+            },
+            {
+                method: "25. reverse()",
+                description: "Invierte el orden del array in situ.",
+                example: `let array = [10, 20, 30];\nreturn array.reverse(); // [30, 20, 10]`,
+                execute: () => { let array = [10, 20, 30]; return array.reverse(); }
+            },
+            {
+                method: "26. shift()",
+                description: "Elimina el primer elemento.",
+                example: `let array = [60, 10, 20];\narray.shift();\nreturn array; // [10, 20]`,
+                execute: () => { let array = [60, 10, 20]; array.shift(); return array; }
+            },
+            {
+                method: "27. slice()",
+                description: "Crea una copia parcial del array.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.slice(1, 3); // [20, 30]`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.slice(1, 3); }
+            },
+            {
+                method: "28. some()",
+                description: "Verifica si algún elemento cumple una condición.",
+                example: `let array = [10, 20, 30, 40, 50];\nreturn array.some(n => n > 30); // true`,
+                execute: () => { let array = [10, 20, 30, 40, 50]; return array.some(n => n > 30); }
+            },
+            {
+                method: "29. sort()",
+                description: "Ordena los elementos del array.",
+                example: `let array = [10, 50, 20];\narray.sort((a,b) => b - a);\nreturn array; // Descendente`,
+                execute: () => { let array = [10, 50, 20]; array.sort((a, b) => b - a); return array; }
+            },
+            {
+                method: "30. splice()",
+                description: "Agrega, elimina o reemplaza elementos.",
+                example: `let array = [10, 20, 30];\narray.splice(1, 2, 100, 200);\nreturn array; // [10, 100, 200]`,
+                execute: () => { let array = [10, 20, 30]; array.splice(1, 2, 100, 200); return array; }
+            },
+            {
+                method: "31. [@@iterator]",
+                description: "Iterador de valores (implícito en for...of).",
+                example: `let array = [10, 20];\nreturn [...array]; // Usando iterador`,
+                execute: () => { let array = [10, 20]; return [...array]; }
+            },
+            {
+                method: "32. toLocaleString()",
+                description: "Convierte los elementos a cadena con formato regional.",
+                example: `let array = [1000, 2000];\nreturn array.toLocaleString();`,
+                execute: () => { let array = [1000, 2000]; return array.toLocaleString(); }
+            },
+            {
+                method: "33. toReversed()",
+                description: "Devuelve una copia del array invertida (sin modificar original).",
+                example: `let array = [1, 2, 3];\nreturn array.toReversed(); // [3, 2, 1]`,
+                execute: () => { let array = [1, 2, 3]; return array.toReversed(); }
+            },
+            {
+                method: "34. toSorted()",
+                description: "Devuelve una copia ordenada.",
+                example: `let array = [3, 1, 2];\nreturn array.toSorted(); // [1, 2, 3]`,
+                execute: () => { let array = [3, 1, 2]; return array.toSorted(); }
+            },
+            {
+                method: "35. toSpliced()",
+                description: "Devuelve copia con elementos eliminados/reemplazados.",
+                example: `let array = [10, 20, 30];\nreturn array.toSpliced(1, 1, 99); // [10, 99, 30]`,
+                execute: () => { let array = [10, 20, 30]; return array.toSpliced(1, 1, 99); }
+            },
+            {
+                method: "36. toString()",
+                description: "Convierte el array en una cadena.",
+                example: `let array = [10, 20];\nreturn array.toString(); // "10,20"`,
+                execute: () => { let array = [10, 20]; return array.toString(); }
+            },
+            {
+                method: "37. unshift()",
+                description: "Agrega elementos al inicio.",
+                example: `let array = [20, 30];\narray.unshift(10);\nreturn array; // [10, 20, 30]`,
+                execute: () => { let array = [20, 30]; array.unshift(10); return array; }
+            },
+            {
+                method: "38. values()",
+                description: "Iterador de valores.",
+                example: `let array = [10, 20];\nreturn [...array.values()];`,
+                execute: () => { let array = [10, 20]; return [...array.values()]; }
+            },
+            {
+                method: "39. with()",
+                description: "Devuelve una copia modificada en un índice.",
+                example: `let array = [10, 20, 30];\nreturn array.with(1, 99); // [10, 99, 30]`,
+                execute: () => { let array = [10, 20, 30]; return array.with(1, 99); }
+            }
+        ];
+
+        // Renderizado Dinámico
+        const container = document.getElementById("examples");
+        examples.forEach(({ method, description, example, execute }, index) => {
+            const section = document.createElement("div");
+            section.className = "method-section";
+            section.innerHTML = `
+                <div class="method-header"><h2>${method}</h2></div>
+                <p><strong>Descripción:</strong> ${description}</p>
+                <pre><code>${example}</code></pre>
+                <button class="btn btn-primary" onclick="showResult(${index})">Ejecutar Ejemplo</button>
+                <div id="result-${index}" class="mt-3 alert alert-secondary" style="display: none;"></div>
+            `;
+            container.appendChild(section);
+        });
+
+        function showResult(index) {
+            const resultDiv = document.getElementById(`result-${index}`);
+            try {
+                const result = examples[index].execute();
+                resultDiv.style.display = "block";
+                resultDiv.textContent = `Resultado: ${JSON.stringify(result, null, 2)}`;
+            } catch (e) {
+                resultDiv.style.display = "block";
+                resultDiv.className = "mt-3 alert alert-danger";
+                resultDiv.textContent = "Error: Tu navegador quizás no soporta este método moderno (ej. toReversed). Actualiza Chrome/Edge.";
+            }
+        }
+    </script>
+</body>
+
+</html>
